@@ -25,9 +25,6 @@ android {
         release {
             optimization {
                 enable = true
-                isMinifyEnabled = true
-                isShrinkResources = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
             }
         }
         debug {
@@ -35,7 +32,6 @@ android {
                 enable = true
                 isMinifyEnabled = false
                 //isShrinkResources = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
             }
         }
     }
@@ -45,7 +41,6 @@ android {
     }
     buildFeatures {
         compose = true
-        buildConfig = true
     }
 }
 
