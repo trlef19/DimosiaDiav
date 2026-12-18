@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Ανοιχτή Διαβούλευση</string>
+    <string name="title_activity_diavoulefsi">DiavoulefsiActivity</string>
+    <string name="diavoulefsi_loading">Φόρτωση διαβουλεύσεων...</string>
+</resources>
