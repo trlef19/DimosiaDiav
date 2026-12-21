@@ -59,6 +59,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.util.fastForEach
 import androidx.graphics.shapes.RoundedPolygon
 import com.letr.dimosiadiav.ui.icons.arrowBack
+import com.letr.dimosiadiav.ui.icons.license
 import com.letr.dimosiadiav.ui.icons.person
 import com.letr.dimosiadiav.ui.theme.AppFonts
 import com.letr.dimosiadiav.ui.theme.DimosiaDiavTheme
@@ -209,7 +210,7 @@ fun AboutContent(
 
                     SegmentedListItem(
                         modifier = Modifier.padding(2.dp),
-                        leadingContent = { Icon(person,null) },
+                        leadingContent = { Icon(license,null) },
                         overlineContent = {Text("Άδεια")},
                         content = {Text("GPL-3") },
                         shapes = ListItemDefaults.segmentedShapes(1, count = 2),
