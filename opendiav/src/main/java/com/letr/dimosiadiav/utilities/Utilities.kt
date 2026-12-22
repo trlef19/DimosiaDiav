@@ -14,7 +14,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.core.text.HtmlCompat
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.toLocalDateTime
 import java.io.File
 import kotlin.time.Clock
@@ -31,7 +31,7 @@ fun deleteOldDiavoulefsiCache(cacheDir: File) {
     }
 
     val markerFile = File(cacheDir, ".last_cache_date")
-    val today = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date.toString()
+    val today = Clock.System.now().toLocalDateTime(TimeZoneContext.System.currentTimeZone()).date.toString()
     val lastDate = if (markerFile.exists()) markerFile.readText().trim() else null
 
     if (lastDate != today) {
