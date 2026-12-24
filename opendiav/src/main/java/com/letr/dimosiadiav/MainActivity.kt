@@ -173,7 +173,7 @@ private fun DiavoulefsiList(innerPadding: PaddingValues, posts: List<Diavoulefsi
         LazyColumn(Modifier
             .padding(innerPadding)
             .padding(horizontal = 10.dp)
-            .padding(top = 2.dp)
+            .padding(top = 2.dp, bottom = 2.dp)
             .semantics {
                 collectionInfo = CollectionInfo(rowCount = 1, columnCount = posts.count())
             },
