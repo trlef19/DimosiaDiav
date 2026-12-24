@@ -45,6 +45,7 @@ import androidx.compose.ui.semantics.collectionInfo
 import androidx.compose.ui.semantics.collectionItemInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import androidx.compose.ui.tooling.preview.Wallpapers
 import androidx.compose.ui.unit.dp
 import com.letr.dimosiadiav.data.remote.NetworkError
@@ -77,7 +78,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-//@PreviewScreenSizes
+
 @Composable
 fun DimosiaDiavApp(diavoulefsiApi: OpenGovService) {
 var currentDestination by rememberSaveable { mutableStateOf(AppDestinations.HOME) }
@@ -119,7 +120,7 @@ NavigationSuiteScaffold(
         topBar = {
             CenterAlignedTopAppBar(
                 title = { Text("Ανοιχτή Διαβούλευση")},
-                colors = TopAppBarDefaults.topAppBarColors(titleContentColor = colorScheme.primary, containerColor = colorScheme.primaryContainer),
+                colors = TopAppBarDefaults.topAppBarColors(scrolledContainerColor = colorScheme.primaryContainer),
                 scrollBehavior = scrollBehavior,
                 actions = {
                     IconButton(onClick = {val intent = Intent(context, AboutActivity::class.java)
@@ -147,6 +148,7 @@ NavigationSuiteScaffold(
 
 
 @Preview(wallpaper = Wallpapers.RED_DOMINATED_EXAMPLE)
+//@PreviewScreenSizes
 @Composable
 fun DimosiaDiavAppPreview() {
     val fakeApi = OpenGovServicePreview
@@ -172,6 +174,7 @@ private fun DiavoulefsiList(innerPadding: PaddingValues, posts: List<Diavoulefsi
         LazyColumn(Modifier
             .padding(innerPadding)
             .padding(horizontal = 10.dp)
+            .padding(top = 2.dp)
             .semantics {
                 collectionInfo = CollectionInfo(rowCount = 1, columnCount = posts.count())
             },
@@ -204,7 +207,7 @@ private fun DiavoulefsiList(innerPadding: PaddingValues, posts: List<Diavoulefsi
                 LoadingIndicatorDefaults.IndeterminateIndicatorPolygons
             )
             Spacer(Modifier.height(2.dp))
-            Text(stringResource(com.letr.dimosiadiav.R.string.diavoulefsi_loading), style = MyTypography.bodyMediumEmphasized)
+            Text(stringResource(R.string.diavoulefsi_loading), style = MyTypography.bodyMediumEmphasized)
         }
     }
 }
