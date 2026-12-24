@@ -14,7 +14,10 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.core.text.HtmlCompat
+import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.format
+import kotlinx.datetime.format.char
 import kotlinx.datetime.toLocalDateTime
 import java.io.File
 import kotlin.time.Clock
@@ -42,6 +45,24 @@ fun deleteOldDiavoulefsiCache(cacheDir: File) {
         }
         markerFile.writeText(today)
     }
+}
+
+/**Συνάρτηση για μετατροπή ημερομηνίας σε πιο αναγνώσιμη μορφή
+ * @param dateISO η αρχική ημερομηνία
+ * @return η τροποποιημένη ημερομηνία σε **String** */
+fun dateFormating(dateISO: LocalDateTime?): String{
+    val customFormat = LocalDateTime.Format {
+        day()
+        char('/')
+        monthNumber()
+        char('/')
+        yearTwoDigits(2000)
+        char(' ')
+        hour()
+        char(':')
+        minute()
+    }
+    return dateISO?.format(customFormat) ?: "Άγνωστη"
 }
 
 @Composable
