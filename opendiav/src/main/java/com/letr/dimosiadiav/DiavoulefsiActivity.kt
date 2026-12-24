@@ -72,6 +72,7 @@ import com.letr.dimosiadiav.ui.icons.expand_circle_up
 import com.letr.dimosiadiav.ui.icons.open_in_browser
 import com.letr.dimosiadiav.ui.theme.DimosiaDiavTheme
 import com.letr.dimosiadiav.ui.theme.MyTypography
+import com.letr.dimosiadiav.utilities.dateFormating
 import com.letr.dimosiadiav.utilities.htmlFormatting
 import org.koin.android.ext.android.inject
 
@@ -154,6 +155,12 @@ fun DiavoulefsiDetails(api: OpenGovService) {
                             fontSize = 12.sp
                         )
                     }
+                    Spacer(modifier = Modifier.height(32.dp))
+                    Row(Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween){
+                        Text("Έναρξη:\n${dateFormating(post?.acf_fields?.publish_date)}")
+                        Text("Λήξη:\n${dateFormating(post?.acf_fields?.expiry_date)}")
+                    }
                     Spacer(modifier = Modifier.height(16.dp))
                     Card(
                         modifier = Modifier
@@ -226,7 +233,6 @@ private fun Article(
     article: FlatArticle = FlatArticle("Ένα μέρος","ένα κεφάλαιο", article1),
     index: Int = 0, count: Int =1, permalink: String? = "example.com"){
     val haptic = LocalHapticFeedback.current
-    //val flatArticles: List<FlatArticle> = remember(post)
     var isExpanded by rememberSaveable { mutableStateOf(false) }
     SegmentedListItem(
         modifier = Modifier
