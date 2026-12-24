@@ -21,7 +21,6 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LoadingIndicatorDefaults
-import androidx.compose.material3.MaterialTheme.colorScheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
@@ -59,7 +58,6 @@ import com.letr.dimosiadiav.ui.icons.home
 import com.letr.dimosiadiav.ui.icons.info
 import com.letr.dimosiadiav.ui.theme.DimosiaDiavTheme
 import com.letr.dimosiadiav.ui.theme.MyTypography
-import com.letr.dimosiadiav.utilities.StatusBarProtection
 import kotlinx.coroutines.Dispatchers
 import org.koin.android.ext.android.inject
 
@@ -71,7 +69,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             DimosiaDiavTheme {
                 DimosiaDiavApp(govApi)
-                StatusBarProtection()
+                //StatusBarProtection()
             }
         }
     }
@@ -119,7 +117,7 @@ NavigationSuiteScaffold(
         topBar = {
             CenterAlignedTopAppBar(
                 title = { Text("Ανοιχτή Διαβούλευση")},
-                colors = TopAppBarDefaults.topAppBarColors(scrolledContainerColor = colorScheme.primaryContainer),
+                //colors = TopAppBarDefaults.topAppBarColors(scrolledContainerColor = colorScheme.primaryContainer),
                 scrollBehavior = scrollBehavior,
                 actions = {
                     IconButton(onClick = {val intent = Intent(context, AboutActivity::class.java)
