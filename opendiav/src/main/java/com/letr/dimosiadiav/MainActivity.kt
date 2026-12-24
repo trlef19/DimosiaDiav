@@ -45,7 +45,6 @@ import androidx.compose.ui.semantics.collectionInfo
 import androidx.compose.ui.semantics.collectionItemInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import androidx.compose.ui.tooling.preview.Wallpapers
 import androidx.compose.ui.unit.dp
 import com.letr.dimosiadiav.data.remote.NetworkError
@@ -72,7 +71,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             DimosiaDiavTheme {
                 DimosiaDiavApp(govApi)
-                StatusBarProtection(colorScheme.primaryContainer)
+                StatusBarProtection()
             }
         }
     }
