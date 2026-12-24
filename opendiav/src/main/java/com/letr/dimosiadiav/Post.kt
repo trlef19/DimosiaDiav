@@ -99,24 +99,6 @@ private fun Context.shareDiavoulefsi(title: String, url: String) {
     startActivity(shareIntent)
 }
 
-/**Συνάρτηση για μετατροπή ημερομηνίας σε πιο αναγνώσιμη μορφή
- * @param dateISO η αρχική ημερομηνία
- * @return η τροποποιημένη ημερομηνία σε **String** */
-private fun dateFormating(dateISO: LocalDateTime): String{
-    val customFormat = LocalDateTime.Format {
-        day()
-        char('/')
-        monthNumber()
-        char('/')
-        yearTwoDigits(2000)
-        char(' ')
-        hour()
-        char(':')
-        minute()
-    }
-    return dateISO.format(customFormat)
-}
-
 private fun timeRemaining(expiryDate: LocalDateTime): String {
     val timeZone = TimeZone.currentSystemDefault()
     val today = Clock.System.todayIn(timeZone)
