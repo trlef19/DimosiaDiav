@@ -13,7 +13,7 @@ ktor = "3.6.3"
 koin = "4.2.2"
 view-model-compose = "2.11.1"
 coroutines="1.11.0"
-kotlinx-datetime = "0.9.0"
+kotlinx-datetime = "0.9.1"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
